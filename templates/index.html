@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dark-mode">
+    <div class="background-decorations">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i data-lucide="database"></i>
+                </div>
+                <div>
+                    <h1>BigQuery <span class="accent-text">Release Hub</span></h1>
+                    <p class="subtitle">Stay updated with Google BigQuery feed updates</p>
+                </div>
+            </div>
+            <div class="header-controls">
+                <button id="theme-toggle" class="btn-icon" title="Toggle Theme">
+                    <i data-lucide="sun" class="sun-icon"></i>
+                    <i data-lucide="moon" class="moon-icon"></i>
+                </button>
+                <button id="refresh-btn" class="btn-primary">
+                    <i data-lucide="rotate-cw" class="icon-spin-disabled" id="refresh-icon"></i>
+                    <span>Refresh Feed</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Control Bar -->
+        <section class="control-panel">
+            <div class="search-wrapper">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="search-input" placeholder="Search release notes by keywords...">
+                <button id="clear-search" class="btn-clear-search" style="display:none;">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="filter-wrapper">
+                <span class="filter-label">Filter by type:</span>
+                <div id="category-filters" class="category-filters">
+                    <!-- Categories will be dynamically injected here -->
+                    <button class="filter-btn active" data-category="all">All</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Area -->
+        <main class="feed-layout">
+            <!-- Feed Status / Cache Info -->
+            <div id="feed-status" class="feed-status">
+                <span id="status-text">Connecting to feed...</span>
+                <span id="cache-badge" class="badge badge-info" style="display:none;">Cached</span>
+            </div>
+
+            <!-- Loader -->
+            <div id="feed-loader" class="feed-loader" style="display:none;">
+                <div class="loading-spinner"></div>
+                <p>Fetching the latest BigQuery release notes...</p>
+            </div>
+
+            <!-- Timeline of Release Notes -->
+            <div id="release-timeline" class="release-timeline">
+                <!-- Timeline items will be dynamically injected here -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state" style="display:none;">
+                <i data-lucide="info" class="empty-icon"></i>
+                <h3>No release notes found</h3>
+                <p>Try resetting filters or searching for a different keyword.</p>
+                <button id="reset-filters-btn" class="btn-secondary">Reset Filters</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating Tweet Action Panel -->
+    <div id="tweet-panel" class="tweet-panel">
+        <div class="tweet-panel-content">
+            <div class="tweet-panel-header">
+                <div class="tweet-title">
+                    <i data-lucide="twitter" class="x-icon"></i>
+                    <h3>Compose Tweet</h3>
+                </div>
+                <span class="selection-count"><span id="selected-count">0</span> update selected</span>
+            </div>
+            
+            <div class="tweet-compose-body">
+                <textarea id="tweet-textarea" rows="3" placeholder="Compose your tweet..."></textarea>
+                <div class="tweet-meta-info">
+                    <div class="char-count-wrapper">
+                        <span id="char-count">0</span> / 280 characters
+                    </div>
+                    <div class="original-link-wrapper">
+                        <i data-lucide="link" class="small-icon"></i>
+                        <span id="tweet-source-link" class="source-link">https://docs.cloud.google...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tweet-actions">
+                <button id="clear-selection-btn" class="btn-secondary">Cancel</button>
+                <button id="tweet-btn" class="btn-tweet">
+                    <i data-lucide="send"></i>
+                    <span>Tweet / Post on X</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
